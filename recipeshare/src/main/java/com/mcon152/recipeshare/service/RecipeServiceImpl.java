@@ -6,12 +6,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-
+//service layer
 @Service
 public class RecipeServiceImpl implements RecipeService {
 
     private final RecipeRepository repo;
 
+    //constructor
     public RecipeServiceImpl(RecipeRepository repo) {
         this.repo = repo;
     }
