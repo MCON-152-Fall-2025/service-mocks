@@ -125,7 +125,7 @@ class RecipeServiceTest {
             // when(recipeRepository.save(any())).thenThrow(new IllegalStateException("DB down"))
             // assertThrows on recipeService.addRecipe(...)
             when(recipeRepository.save(any())).thenThrow(new IllegalStateException("DB down"));
-                    assertThrows(IllegalStateException.class, () -> recipeService.addRecipe(newRecipeNoId()));
+            assertThrows(IllegalStateException.class, () -> recipeService.addRecipe(newRecipeNoId()));
         }
     }
 
@@ -138,15 +138,11 @@ class RecipeServiceTest {
         @Test
         @DisplayName("returns list from repository")
         void returnsList() {
-            // TODO:
-            //done!
-            // when(recipeRepository.findAll()).thenReturn(List.of(...))
-            // assert same size/content; verify(findAll)
             Recipe recipe1 = new Recipe();
-            Recipe recipe2= new Recipe();
+            Recipe recipe2 = new Recipe();
 
-            when(recipeRepository.findAll()).thenReturn(List.of(recipe1,recipe2));
-            assertEquals(List.of(recipe1,recipe2), recipeService.getAllRecipes());
+            when(recipeRepository.findAll()).thenReturn(List.of(recipe1, recipe2));
+            assertEquals(List.of(recipe1, recipe2), recipeService.getAllRecipes());
             verify(recipeRepository).findAll();
         }
     }
@@ -189,11 +185,6 @@ class RecipeServiceTest {
         @Test
         @DisplayName("returns true when entity existed")
         void returnsTrue_whenExists() {
-            // TODO:
-            // when(recipeRepository.existsById(id)).thenReturn(true)
-            // doNothing().when(recipeRepository).deleteById(id)
-            // assert true; verify order: existsById -> deleteById
-            Recipe recipe = new Recipe(1L, "Cake", "Delicious cake", "Flour, Sugar, Eggs", "Mix and bake", 8);
             when(recipeRepository.existsById(1L)).thenReturn(true);
             doNothing().when(recipeRepository).deleteById(1L);
             boolean result = recipeService.deleteRecipe(1L);
@@ -215,8 +206,6 @@ class RecipeServiceTest {
         @Test
         @DisplayName("propagates delete error (doThrow)")
         void propagatesDeleteError() {
-            // TODO: existsById -> true; doThrow(...) on deleteById; assertThrows
-            Recipe recipe = new Recipe(1L, "Cake", "Delicious cake", "Flour, Sugar, Eggs", "Mix and bake", 8);
             when(recipeRepository.existsById(1L)).thenReturn(true);
             doThrow(new IllegalStateException("Deleted")).when(recipeRepository).deleteById(1L);
             IllegalStateException ex = assertThrows(IllegalStateException.class, () -> {
@@ -318,9 +307,8 @@ class RecipeServiceTest {
         @Test
         @DisplayName("returns empty when entity missing")
         void returnsEmpty_whenMissing() {
-            // TODO: findById -> empty; assert Optional.empty; verify save never called
             when(recipeRepository.findById(1L)).thenReturn(Optional.empty());
-            Optional<Recipe> result = recipeService.updateRecipe(1L, new Recipe());
+            Optional<Recipe> result = recipeService.patchRecipe(1L, new Recipe());
             assertTrue(result.isEmpty());
             verify(recipeRepository, never()).save(any(Recipe.class));
          }
